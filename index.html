@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almerah Calim — Portfolio 2026</title>
+<style>
+  :root{--maroon:#7B1E2B;--maroon-dark:#5A1420;--maroon-light:#A83244;--cream:#FBF7F5;--white:#FFFFFF;--ink:#2B2B2B;--muted:#6E6E6E;--line:#E8DEDC;--gold:#C9A227;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;}
+  h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--maroon-dark);}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* HERO — background photo lang, walang profile pic */
+  .hero{position:relative;color:#fff;padding:70px 0 60px;overflow:hidden;background:var(--maroon-dark);text-align:center;}
+  .hero-bg{position:absolute;inset:0;background-image:url('bg-main.jpg');background-size:cover;background-position:center;opacity:.45;}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(90,20,32,.82) 0%,rgba(123,30,43,.72) 55%,rgba(168,50,68,.65) 100%);}
+  .hero-inner{position:relative;z-index:2;}
+  .eyebrow{display:inline-block;background:rgba(201,162,39,.22);color:var(--gold);border:1px solid rgba(201,162,39,.5);padding:6px 16px;border-radius:30px;font-size:.74rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+  .hero h1{font-size:2.8rem;line-height:1.1;color:#fff;margin-bottom:14px;}
+  .hero h1 em{color:var(--gold);font-style:italic;}
+  .hero p{font-size:1rem;color:rgba(255,255,255,.92);max-width:620px;margin:0 auto;}
+
+  /* PORTFOLIO CARDS */
+  section{padding:70px 0;}
+  .section-head{text-align:center;margin-bottom:44px;}
+  .section-head .kicker{font-size:.74rem;letter-spacing:3px;text-transform:uppercase;color:var(--maroon-light);font-weight:600;display:block;margin-bottom:10px;}
+  .section-head h2{font-size:2.1rem;margin-bottom:12px;display:inline-block;}
+  .section-head h2::after{content:'';display:block;width:60px;height:3px;background:var(--gold);margin:12px auto 0;}
+  .section-head p{color:var(--muted);max-width:600px;margin:0 auto;}
+
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .portfolio-card{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;display:flex;flex-direction:column;transition:.3s;
+    text-decoration:none;color:inherit;
+  }
+  .portfolio-card:hover{transform:translateY(-8px);box-shadow:0 22px 46px rgba(90,20,32,.16);border-color:var(--maroon);}
+  .pc-top{
+    background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));
+    padding:30px 24px;color:#fff;text-align:center;position:relative;
+  }
+  .pc-top .pc-icon{font-size:2.2rem;margin-bottom:10px;display:block;}
+  .pc-top h3{color:#fff;font-size:1.15rem;margin-bottom:6px;line-height:1.3;}
+  .pc-top span{font-size:.76rem;color:rgba(255,255,255,.75);letter-spacing:.5px;}
+  .pc-body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column;}
+  .pc-body p{font-size:.86rem;color:var(--muted);margin-bottom:18px;line-height:1.55;flex:1;}
+  .pc-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--maroon);color:#fff;padding:12px 20px;border-radius:6px;
+    font-size:.84rem;font-weight:600;letter-spacing:.4px;transition:.25s;
+  }
+  .portfolio-card:hover .pc-btn{background:var(--maroon-dark);}
+
+  /* FOOTER */
+  footer{background:var(--maroon-dark);color:rgba(255,255,255,.78);padding:52px 0 24px;font-size:.84rem;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;margin-bottom:32px;}
+  .footer-logo{font-family:Georgia,serif;font-size:1.25rem;color:#fff;margin-bottom:10px;}
+  .footer-logo span{color:var(--gold);}
+  .footer-tagline{color:rgba(255,255,255,.7);font-size:.84rem;margin-bottom:6px;}
+  .footer-contact h4{color:#fff;font-size:.92rem;letter-spacing:.5px;margin-bottom:14px;}
+  .contact-btns{display:flex;flex-direction:column;gap:10px;}
+  .contact-btn{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:11px 15px;color:#fff;transition:.25s;text-decoration:none;}
+  .contact-btn:hover{background:rgba(255,255,255,.16);border-color:var(--gold);transform:translateX(4px);}
+  .contact-btn .cb-icon{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;}
+  .contact-btn .cb-text{display:flex;flex-direction:column;line-height:1.3;}
+  .contact-btn .cb-text strong{font-size:.84rem;color:#fff;font-weight:600;}
+  .contact-btn .cb-text span{font-size:.76rem;color:rgba(255,255,255,.7);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.76rem;}
+
+  @media(max-width:900px){
+    .portfolio-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:32px;}
+  }
+  @media(max-width:640px){
+    .hero{padding:50px 0 45px;}
+    .hero h1{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO — background photo lang, walang profile pic -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow">Portfolio 2026</span>
+    <h1>Almerah <em>Calim</em></h1>
+    <p>Executive Assistant · Social Media Manager · Customer &amp; Technical Support — choose a portfolio below to explore my work.</p>
+  </div>
+</section>
+
+<!-- PORTFOLIO CARDS -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Choose a Portfolio</span>
+      <h2>My Portfolios</h2>
+      <p>Three specialized portfolios — click any to view the full details, services, and proof of work.</p>
+    </div>
+    <div class="portfolio-grid">
+
+      <a class="portfolio-card" href="executive-assistant.html">
+        <div class="pc-top">
+          <span class="pc-icon">📋</span>
+          <h3>Executive Assistant</h3>
+          <span>Administrative &amp; Operations Support</span>
+        </div>
+        <div class="pc-body">
+          <p>Reliable administrative support, organized workflows, calendar coordination, data management, and practical business systems.</p>
+          <span class="pc-btn">View Portfolio →</span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="social-media.html">
+        <div class="pc-top">
+          <span class="pc-icon">📱</span>
+          <h3>Social Media Manager</h3>
+          <span>Content · Community · Reporting</span>
+        </div>
+        <div class="pc-body">
+          <p>Consistent content, active communities, and clear monthly reporting — content calendars, reels, carousels, captions, and community management.</p>
+          <span class="pc-btn">View Portfolio →</span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="customer-support.html">
+        <div class="pc-top">
+          <span class="pc-icon">🎧</span>
+          <h3>Customer &amp; Technical Support</h3>
+          <span>5 Years Experience · Linksys</span>
+        </div>
+        <div class="pc-body">
+          <p>5 years of customer and technical support experience — phone-based support, troubleshooting, and clear step-by-step guidance.</p>
+          <span class="pc-btn">View Portfolio →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
